@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070811">
+<title>NOCTURNE — The Walled City Archive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap');
+:root{--night:#070811;--ink:#0d1020;--silver:#dce4ff;--lav:#b7a4ff;--blue:#8eb5df;--muted:#929bb4;--gold:#d8c49b;--line:#ffffff20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:#e9eafa;font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 5%,#30304f88 0,transparent 35%),radial-gradient(ellipse at 8% 65%,#14263a66 0,transparent 40%),radial-gradient(ellipse at 95% 85%,#33234b55 0,transparent 35%),linear-gradient(180deg,#090a16,#070811 70%)}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#dce8ff;opacity:.0;animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}
+@keyframes twinkle{0%,100%{opacity:.08;transform:scale(.7)}50%{opacity:.85;transform:scale(1.4)}}
+.fog{position:fixed;pointer-events:none;z-index:-1;width:70vw;height:34vw;min-height:220px;border-radius:50%;filter:blur(70px);opacity:.11;background:#8795e8;animation:fogDrift 24s ease-in-out infinite alternate}
+.fog.one{top:35%;left:-30%}.fog.two{right:-30%;bottom:4%;background:#b18bd8;animation-delay:-11s}
+@keyframes fogDrift{to{transform:translate(24vw,-5vh) scale(1.25)}}
+.shell{max-width:1180px;margin:auto;padding:0 24px}
+header{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font:500 14px 'Cormorant Garamond',serif;letter-spacing:.28em;color:#d9e2ff}.logo span{color:var(--lav)}
+.header-right{font:11px 'Cormorant Garamond',serif;letter-spacing:.2em;color:#8792ad}
+.hero{text-align:center;padding:56px 0 28px}
+.kicker{font:500 11px 'Cormorant Garamond',serif;letter-spacing:.34em;color:#a8c6e8}
+h1{font:400 clamp(38px,7vw,68px) 'Gowun Batang',serif;letter-spacing:-.06em;margin:12px 0 9px;text-shadow:0 0 35px #a5baff44}
+.subtitle{font-size:12px;line-height:2;color:#aab3c9;letter-spacing:.06em;margin:0 auto;max-width:560px}
+.moon-scene{height:155px;position:relative;display:grid;place-items:center;margin:0 auto 2px}
+.moon{width:106px;height:106px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,#e4e9ff 22%,#b5c3e6 52%,#65739b 76%,#343c5e 100%);box-shadow:0 0 32px #c5d5ff88,0 0 100px #9caeff44;position:relative;overflow:hidden}
+.moon:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;background:#17182a;right:-33px;top:-9px;opacity:.82}
+.moon-ring{position:absolute;width:225px;height:68px;border:1px solid #c5d6ff55;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 22px #9fbaff22}
+.moon-ring.r2{width:270px;height:93px;transform:rotate(22deg);opacity:.42}
+.scene-label{position:absolute;bottom:1px;font:11px 'Cormorant Garamond',serif;letter-spacing:.35em;color:#8f9cba}
+.intro-actions{margin-top:22px}
+.primary{border:1px solid #b8a8e977;background:linear-gradient(135deg,#a99bda22,#7c91bd12);color:#e8e5ff;border-radius:999px;padding:13px 25px;font:12px 'Noto Sans KR';letter-spacing:.12em;cursor:pointer;box-shadow:0 0 28px #9588d622;transition:.35s}
+.primary:hover{background:#b7a4ff25;box-shadow:0 0 38px #9588d655;transform:translateY(-2px)}
+/* opening chest */
+.vault-wrap{padding:10px 0 55px;text-align:center;transition:opacity .7s,transform .7s}
+.vault-wrap.hide{opacity:0;transform:translateY(-18px) scale(.97);pointer-events:none;position:absolute;left:0;right:0}
+.vault-hint{font:11px 'Cormorant Garamond',serif;letter-spacing:.23em;color:#9da9c5;margin-bottom:16px}
+
+.chest-button{display:block;position:relative;width:min(390px,90vw);height:270px;margin:0 auto;border:0;background:none;cursor:pointer;perspective:1200px;filter:drop-shadow(0 26px 34px #000b)}
+.chest-glow{position:absolute;inset:20% 5% 0;border-radius:50%;background:#9e8dff;filter:blur(55px);opacity:.16;transition:opacity .7s}
+.chest-button:hover .chest-glow{opacity:.34}
+.chest{position:absolute;left:8%;right:8%;top:30px;height:205px;transform-style:preserve-3d}
+.chest-base{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(145deg,#292a35,#090a10 58%,#171824);border:2px solid #aeb0c2;border-radius:7px 7px 17px 17px;box-shadow:inset 0 0 35px #000,0 22px 25px #0009}
+.chest-base:before{content:"";position:absolute;inset:9px;border:1px solid #e4e6f077;border-radius:4px 4px 12px 12px}
+.chest-base:after{content:"THE SEALED CARDS";position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;font:11px 'Cormorant Garamond',serif;letter-spacing:.28em;color:#e5e5ee}
+.chest-lid{position:absolute;z-index:2;left:0;right:0;top:0;height:75px;transform-origin:50% 100%;transform:rotateX(0deg);transition:transform 1.15s cubic-bezier(.2,.8,.2,1);background:linear-gradient(145deg,#272832,#08090e 70%);border:2px solid #c2c3d0;border-radius:8px 8px 3px 3px;box-shadow:inset 0 0 24px #000}
+.chest-lid:before{content:"✧  ✦  ✧";position:absolute;inset:10px;display:grid;place-items:center;border:1px solid #dfe0e777;color:#f2f1ff;font-size:29px;letter-spacing:.35em}
+.chest-lock{position:absolute;z-index:3;left:50%;top:62px;transform:translateX(-50%);width:27px;height:35px;border-radius:4px;background:linear-gradient(90deg,#77798a,#f0eff7,#77798a);border:1px solid #fff;box-shadow:0 0 17px #c4b4ff88}
+.chest-lock:after{content:"✦";display:grid;place-items:center;height:100%;font-size:15px;color:#29223e}
+.chest-button.opening .chest-lid{transform:rotateX(115deg) translateY(-4px)}
+.chest-button.opening .chest-glow{opacity:.9}
+.chest-button.opening .chest-lock{opacity:0;transition:opacity .25s}
+.vault-caption{margin-top:5px;color:#aab3c9;font:12px 'Cormorant Garamond',serif;letter-spacing:.2em}
+.chest-button.opening .chest-lid{transform:rotateX(68deg) translateY(-4px)}
+.chest-button.opening .chest-glow{opacity:.8}
+.chest-button.opening .chest-lock{opacity:0;transition:.25s}
+.chest-button:focus-visible{outline:2px solid #c8baff;outline-offset:8px;border-radius:20px}
+.vault-caption{font:12px 'Gowun Batang',serif;color:#c2c9dc;letter-spacing:.1em;margin-top:3px}
+.archive{display:none;padding:26px 0 75px;opacity:0;transform:translateY(22px)}
+.archive.show{display:block;animation:archiveIn 1.2s .15s forwards}
+@keyframes archiveIn{to{opacity:1;transform:translateY(0)}}
+.archive-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
+.archive-head h2{font:400 29px 'Gowun Batang',serif;margin:5px 0 0}
+.archive-head p{font-size:11px;color:#8995ae;margin:0}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.count{border:1px solid #ffffff16;background:#ffffff08;padding:9px 13px;border-radius:9px;font-size:10px;color:#aab5cb;letter-spacing:.08em}
+.count b{font:400 20px 'Cormorant Garamond',serif;color:#e3e7fb;margin-right:5px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:180px;background:#0d1120;border:1px solid #30364e;border-radius:9px;padding:11px 13px;color:#edf0ff;font:12px 'Noto Sans KR';outline:none}
+.search:focus{border-color:#a99add;box-shadow:0 0 0 3px #a99add18}
+.filter{border:1px solid #343a50;background:#111626;color:#a9b3c9;border-radius:9px;padding:9px 12px;font:11px 'Noto Sans KR';cursor:pointer;transition:.25s}
+.filter.active,.filter:hover{border-color:#a99add;color:#eee8ff;background:#27243b}
+
+/* constellation reveal: cards rise from the deck and fan out like stars */
+.card-grid{position:relative;isolation:isolate;padding:42px 10px 24px}
+.card-grid:before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:8px;height:150px;border-top:1px solid #b9c9ff22;border-radius:50%;filter:drop-shadow(0 0 12px #9caeff44);pointer-events:none}
+.card{transform-origin:50% 115%;animation:starRise 1.35s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--delay,0ms)}
+@keyframes starRise{0%{opacity:0;transform:translateY(170px) scale(.38) rotate(var(--fan,-16deg));filter:blur(5px) brightness(2)}55%{opacity:1;filter:blur(0) brightness(1.3)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:blur(0) brightness(1)}}
+.card:nth-child(3n+1){--fan:-13deg}.card:nth-child(3n+2){--fan:9deg}.card:nth-child(3n){--fan:-5deg}
+@media(max-width:650px){.card-grid{padding-top:25px}.card{animation-duration:1.15s}}
+.card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{--accent:#b4c7f2;position:relative;min-height:270px;border:0;border-radius:13px;padding:0;background:transparent;cursor:pointer;overflow:visible;perspective:1100px;opacity:0;transform:translateY(38px) rotateZ(-5deg) scale(.88);animation:deal 1.15s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--delay,0ms);transition:filter .35s;filter:drop-shadow(0 10px 18px #0007)}
+@keyframes deal{0%{opacity:0;transform:translateY(45px) rotateZ(-7deg) rotateY(-24deg) scale(.82)}65%{opacity:1;transform:translateY(-5px) rotateZ(2deg) rotateY(4deg) scale(1.025)}100%{opacity:1;transform:translateY(0) rotateZ(0) rotateY(0) scale(1)}}
+.card:hover{filter:drop-shadow(0 18px 26px #000a) drop-shadow(0 0 12px color-mix(in srgb,var(--accent) 28%,transparent))}
+.card-inner{position:relative;width:100%;height:270px;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.2,.78,.18,1)}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 55%,#ffffff22);border-radius:13px;padding:15px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(145deg,#202940,#101522 67%,#0b0e18)}
+.card-face:before{content:"";position:absolute;inset:6px;border:1px solid color-mix(in srgb,var(--accent) 34%,transparent);border-radius:8px;pointer-events:none}
+.card-face:after{content:"";position:absolute;width:140px;height:140px;right:-70px;top:-75px;border-radius:50%;background:var(--accent);filter:blur(30px);opacity:.13;pointer-events:none}
+.card-back{transform:rotateY(180deg);background:radial-gradient(ellipse at 90% 0,color-mix(in srgb,var(--accent) 20%,transparent),transparent 55%),linear-gradient(150deg,#1a2032,#0a0e19 78%);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#60617d transparent}
+.card-back .back-title{position:relative;font:500 15px 'Gowun Batang',serif;color:#f0edff;margin:3px 0 10px;padding-bottom:9px;border-bottom:1px solid #ffffff22}
+.card-back .back-section{position:relative;margin:9px 0}
+.card-back .back-section b{display:block;color:var(--accent);font-size:10px;letter-spacing:.08em;margin-bottom:4px}
+.card-back .back-section p{font-size:10px;line-height:1.65;color:#d0d7e8;margin:0;white-space:normal}
+.card-back .back-hint{position:relative;color:#8f9ab2;font-size:9px;text-align:right;margin-top:8px}
+.card-front{display:flex;flex-direction:column}
+.card-front .card-bottom{margin-top:auto}
+
+.card-top{display:flex;justify-content:space-between;align-items:center;color:#8d9ab4;font:11px 'Cormorant Garamond',serif;letter-spacing:.13em}
+.suit{font:28px Georgia,serif;color:var(--accent);text-shadow:0 0 15px var(--accent)}
+.rank{font:42px 'Cormorant Garamond',serif;color:#f0f1ff;margin:20px 0 7px;line-height:1}
+.card h3{font-size:15px;font-weight:500;margin:0;color:#e7eafa}
+.card-type{display:inline-block;margin-top:12px;color:#b9c3d9;border:1px solid #ffffff1b;background:#ffffff08;border-radius:5px;padding:4px 7px;font-size:10px}
+.card-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:17px;font-size:10px;color:#8793ac}
+.card-bottom span:last-child{color:#c4cce0}
+.card.joker{--accent:#d2c2ff}
+.card.joker .card-face{background:linear-gradient(145deg,#332b4b,#131526 65%,#0b0e18)}
+.card.joker .rank{font-size:24px;letter-spacing:.12em;color:#e3d9ff;margin-top:28px}
+.empty{grid-column:1/-1;padding:35px;text-align:center;border:1px dashed #46506b;color:#8792aa}
+.record-note{margin-top:28px;border-left:1px solid #8e85b9;padding:12px 16px;color:#8995ae;font-size:11px;line-height:1.9;background:#ffffff05}
+footer{border-top:1px solid #ffffff13;padding:22px 0 30px;color:#66718a;font:11px 'Cormorant Garamond',serif;letter-spacing:.2em;display:flex;justify-content:space-between}
+.modal-bg{position:fixed;inset:0;background:#03040bdc;backdrop-filter:blur(12px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.show{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{width:min(700px,100%);max-height:88vh;overflow:auto;position:relative;border:1px solid #9a92c666;border-radius:17px;padding:28px;background:radial-gradient(ellipse at 100% 0,#35304f66,transparent 40%),linear-gradient(145deg,#171c2d,#090d18);box-shadow:0 25px 100px #000c;animation:modalIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes modalIn{from{transform:translateY(15px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.close{position:absolute;right:15px;top:15px;border:1px solid #ffffff22;background:#ffffff0b;color:#dce3f6;border-radius:8px;padding:7px 11px;cursor:pointer}
+.modal-kicker{font:11px 'Cormorant Garamond',serif;letter-spacing:.24em;color:#a9c5e9}
+.modal h2{font:400 34px 'Gowun Batang',serif;margin:8px 0}
+.meta{color:#9ba8c1;font-size:12px;margin-bottom:19px}
+.block{border-top:1px solid #ffffff18;padding:16px 0}
+.block h4{font-size:11px;letter-spacing:.13em;color:#c5b4ff;margin:0 0 8px}
+.block p{font-size:13px;line-height:1.9;color:#d1d8e8;white-space:pre-line;margin:0}
+.block .duration{font-size:11px;color:#8d9bb5;margin-top:7px}
+@media(max-width:850px){.card-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.shell{padding:0 16px}header{height:62px}.header-right{font-size:9px}.hero{padding-top:37px}.moon-scene{height:138px}.card-grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{min-height:250px;padding:0}.card-inner{height:250px}.card-face{padding:12px}.archive-head h2{font-size:24px}.archive-head p{display:none}.counts{gap:6px}.count{padding:8px 9px}.count b{font-size:17px}.filter{padding:8px 10px}.modal{padding:24px 18px}.modal h2{font-size:29px}footer{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* V6 — modeled deck case, casino-style fan, and eleven-star constellation */
+.chest-button{width:min(440px,94vw);height:300px;filter:drop-shadow(0 28px 42px #000c)}
+.case-aura{position:absolute;inset:20% 5% 0;border-radius:50%;background:#a99aff;filter:blur(65px);opacity:.2;transition:opacity 1s}
+.deck-case{position:absolute;left:8%;right:8%;top:24px;height:235px;transform-style:preserve-3d;perspective:1000px}
+.case-bottom{position:absolute;left:0;right:0;bottom:0;height:185px;background:linear-gradient(145deg,#22232c,#050609 58%,#171821);border:2px solid #bfc1d1;border-radius:5px 5px 15px 15px;box-shadow:inset 0 0 40px #000,0 20px 30px #000b}
+.case-bottom:before{content:"";position:absolute;inset:9px;border:1px solid #e8e9f377;border-radius:3px 3px 10px 10px}
+.case-side-label{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#e6e7f2;font:11px 'Cormorant Garamond',serif;letter-spacing:.3em}
+.case-inner-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,#a99aff44,transparent 65%);opacity:0;transition:opacity 1s}
+.case-lid{position:absolute;z-index:3;left:0;right:0;top:0;height:180px;transform-origin:50% 100%;transform:rotateX(0deg) translateY(0);transition:transform 1.35s cubic-bezier(.16,.85,.2,1);background:linear-gradient(145deg,#252630,#050609 72%);border:2px solid #c9cada;border-radius:8px 8px 3px 3px;box-shadow:inset 0 0 30px #000,0 5px 10px #0009;display:grid;place-items:center;color:#f0efff}
+.case-lid:before{content:"";position:absolute;inset:9px;border:1px solid #e6e7f077;border-radius:4px}
+.case-lid svg{width:76%;height:78%;filter:drop-shadow(0 0 8px #d9d4ff66)}
+.case-title{position:absolute;bottom:13px;font:10px 'Cormorant Garamond',serif;letter-spacing:.42em;color:#d9d9e8}
+.chest-button.opening .case-lid{transform:rotateX(118deg) translateY(-10px)}
+.chest-button.opening .case-aura{opacity:.95}
+.chest-button.opening .case-inner-glow{opacity:1}
+.vault-wrap.hide{opacity:0;transform:translateY(-25px) scale(.92);pointer-events:none}
+.archive{display:none;padding:26px 0 75px;opacity:0;transform:translateY(22px)}
+.archive.show{display:block;animation:archiveIn 1.1s .1s forwards}
+.fan-stage{height:310px;position:relative;display:grid;place-items:center;overflow:visible;opacity:0;transform:translateY(25px) scale(.9);pointer-events:none}
+.fan-stage.show{animation:fanStageIn .5s ease forwards}
+.fan-stage.done{opacity:0;transform:translateY(-30px) scale(.85);transition:opacity .8s,transform .8s}
+@keyframes fanStageIn{to{opacity:1;transform:none}}
+.fan-caption{position:absolute;top:5px;font:11px 'Cormorant Garamond',serif;letter-spacing:.35em;color:#b9c9ed}
+.fan-cards{position:relative;width:100%;height:260px;display:flex;justify-content:center;align-items:flex-end;perspective:1000px}
+.fan-card{position:absolute;bottom:6px;width:clamp(54px,8vw,82px);height:clamp(82px,12vw,122px);border:2px solid #e4e9ff;border-radius:8px;background:repeating-linear-gradient(45deg,#18294a 0 4px,#263c63 4px 7px);box-shadow:0 0 15px #8ba9ff55,inset 0 0 0 4px #111a2c;transform-origin:50% 110%;opacity:0;animation:fanSpread 1.35s cubic-bezier(.16,.9,.18,1) forwards;animation-delay:calc(var(--i)*65ms)}
+.fan-card:before{content:"✧";position:absolute;inset:7px;border:1px solid #dce5ff99;border-radius:4px;display:grid;place-items:center;color:#f1f3ff;font-size:25px;text-shadow:0 0 12px #fff}
+@keyframes fanSpread{0%{opacity:0;transform:translateY(150px) rotate(0) scale(.5)}35%{opacity:1}100%{opacity:1;transform:translateY(0) rotate(var(--rot)) translateX(var(--x))}}
+.constellation-wrap{opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity 1.2s,transform 1.2s}
+.constellation-wrap.show{opacity:1;transform:none;pointer-events:auto}
+.constellation-heading{text-align:center;font:12px 'Cormorant Garamond',serif;letter-spacing:.32em;color:#b9c9ed;margin:15px 0 8px}
+.constellation-heading span{color:#fff3bf;text-shadow:0 0 15px #fff}
+.constellation{height:min(68vw,650px);min-height:440px;max-height:650px;position:relative;overflow:hidden;border:1px solid #b6c8ff16;border-radius:50% 50% 10px 10px;background:radial-gradient(ellipse at 50% 52%,#20274a55,transparent 60%),linear-gradient(180deg,#0b1020aa,#090b16aa)}
+.constellation:before,.constellation:after{content:"";position:absolute;inset:7% 9%;border:1px solid #b7caff17;border-radius:50%;box-shadow:0 0 50px #849bff0b}
+.constellation:after{inset:17% 20%;border-color:#b7caff12}
+.star-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.star-lines line{stroke:#9eb8ef;stroke-width:1.15;opacity:.34;stroke-dasharray:3 7;filter:drop-shadow(0 0 4px #a9c5ff)}
+.constellation-core{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:110px;height:110px;border:1px solid #c6cfff44;border-radius:50%;display:grid;place-items:center;color:#e5e9ff;font-size:35px;text-shadow:0 0 20px #c5d3ff;box-shadow:0 0 50px #9caeff18,inset 0 0 35px #8e9cff12;pointer-events:none}
+.constellation-core small{position:absolute;top:72px;font:9px 'Cormorant Garamond',serif;letter-spacing:.24em;color:#aab8d8}
+.star-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:0;background:transparent;color:#e5eaff;cursor:pointer;width:92px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;animation:nodeRise 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay)}
+@keyframes nodeRise{from{opacity:0;translate:0 45px;scale:.4}to{opacity:1;translate:0 0;scale:1}}
+.star-orb{width:27px;height:27px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#e0e8ff 12%,#9bbaff55 35%,transparent 72%);filter:drop-shadow(0 0 10px #b7ceff);position:relative;transition:transform .35s,filter .35s}
+.star-orb:before{content:"";position:absolute;inset:-13px;background:radial-gradient(circle,#d9e5ff55,transparent 65%);border-radius:50%}
+.star-node:hover .star-orb{transform:scale(1.45);filter:drop-shadow(0 0 18px #fff)}
+.star-label{font:10px 'Noto Sans KR',sans-serif;color:#c5cde2;text-shadow:0 0 8px #0a0d18;white-space:nowrap}
+.star-rank{font:11px 'Cormorant Garamond',serif;color:#9eacd0}
+.star-node.joker-node{z-index:3}
+.joker-node .star-orb{width:43px;height:43px;background:radial-gradient(circle,#fff 0 8%,#fff5cf 14%,#d7c1ff 29%,#a78bff66 49%,transparent 74%);filter:drop-shadow(0 0 13px #fff) drop-shadow(0 0 28px #c2a4ff) drop-shadow(0 0 48px #8f7bff)}
+.joker-node .star-orb:before{inset:-28px;background:radial-gradient(circle,#e5d6ff55,transparent 67%)}
+.joker-node .star-label,.joker-node .star-rank{color:#fff1c8;text-shadow:0 0 10px #c6a5ff,0 0 18px #fff}
+.star-hint{text-align:center;color:#8f9bb9;font-size:11px;letter-spacing:.08em;margin:15px 0 0}
+.detail-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:#03040bdc;backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.detail-overlay.show{opacity:1;visibility:visible}
+.detail-card{position:relative;width:min(620px,100%);max-height:88vh;overflow:auto;padding:30px;border:1px solid #c5c9e977;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#48416c66,transparent 48%),linear-gradient(145deg,#171c30,#080b15);box-shadow:0 0 70px #9b8cff22,0 25px 90px #000c;transform:translateY(25px) scale(.94);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.detail-overlay.show .detail-card{transform:none}
+.detail-close{position:absolute;right:15px;top:14px;border:1px solid #ffffff25;background:#ffffff0b;color:#e6e9ff;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.detail-kicker{font:11px 'Cormorant Garamond',serif;letter-spacing:.25em;color:#a9c5e9}
+.detail-suit{font-size:38px;color:#e9e9ff;text-shadow:0 0 22px #bdcfff;margin-top:12px}
+.detail-name{font:400 clamp(25px,5vw,38px) 'Gowun Batang',serif;margin:3px 0 8px}
+.detail-meta{color:#aab6d0;font-size:12px;border-bottom:1px solid #ffffff20;padding-bottom:15px}
+.detail-content{display:grid;gap:13px;margin-top:18px}
+.detail-block{padding:14px;border:1px solid #ffffff16;border-radius:10px;background:#ffffff08}
+.detail-block b{display:block;color:#c9c0ff;font-size:12px;margin-bottom:7px}
+.detail-block p{margin:0;color:#d3d9e9;font-size:13px;line-height:1.8}
+.detail-block small{display:block;color:#929db7;margin-top:7px}
+@media(max-width:650px){.deck-case{left:4%;right:4%}.constellation{min-height:500px;height:590px}.star-node{width:70px}.star-label{font-size:9px}.detail-card{padding:24px 19px}}
+
+
+/* V7: each card has its own sigil; the physical cards fly upward into the sky */
+.fan-stage{height:320px;transition:opacity .8s,transform .8s}
+.fan-stage.done{opacity:0;transform:translateY(-85px) scale(.8);pointer-events:none}
+.fan-card{will-change:transform,opacity}
+.flight-card{position:fixed;z-index:45;width:clamp(54px,8vw,82px);height:clamp(82px,12vw,122px);border:2px solid #dfe8ff;border-radius:8px;background:repeating-linear-gradient(45deg,#18294a 0 4px,#263c63 4px 7px);box-shadow:0 0 22px #a9c5ff99,inset 0 0 0 4px #111a2c;pointer-events:none;will-change:left,top,width,height,transform,opacity}
+.flight-card:after{content:"✧";position:absolute;inset:7px;border:1px solid #dce5ff99;border-radius:4px;display:grid;place-items:center;color:#fff;font-size:25px}
+.star-node{animation:none;opacity:0;transform:translate(-50%,-50%) scale(.25);transition:opacity .55s,transform .7s cubic-bezier(.16,1,.3,1)}
+.star-node.arrived{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.star-sigil{width:44px;height:44px;display:grid;place-items:center;position:relative;font-family:serif;font-size:30px;line-height:1;color:#e8efff;text-shadow:0 0 8px #dce8ff,0 0 20px #9dbbff;filter:drop-shadow(0 0 8px #a9c8ff);transition:transform .35s,filter .35s}
+.star-sigil:before{content:"";position:absolute;inset:-9px;border:1px solid #b8ccff55;border-radius:50%;box-shadow:0 0 17px #9ebcff33,inset 0 0 12px #9ebcff22}
+.star-node:hover .star-sigil{transform:scale(1.25) rotate(8deg);filter:drop-shadow(0 0 16px #fff)}
+.star-node.joker-node .star-sigil{font-size:42px;color:#fff3c9;text-shadow:0 0 10px #fff,0 0 25px #e4caff,0 0 42px #a68aff}
+.joker-node .star-sigil:before{inset:-17px;border-color:#e4d4ff99;box-shadow:0 0 28px #c5a5ff99,inset 0 0 22px #c5a5ff55}
+.star-lines line{stroke-dasharray:500;stroke-dashoffset:500;animation:drawLine 1.6s ease forwards;animation-delay:var(--line-delay,0ms)}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.star-node .star-label,.star-node .star-rank{opacity:.9}
+.constellation-core{opacity:.7}
+@media(prefers-reduced-motion:reduce){.fan-card,.star-node,.star-lines line{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="sky"></div><div class="fog one"></div><div class="fog two"></div>
+<header class="shell"><div class="logo">NOCTURNE <span>ARCHIVE</span></div><div class="header-right">THE WALLED CITY · 11 RECORDS</div></header>
+<main class="shell">
+<section class="hero">
+ <div class="kicker">AFTER THE LAST TRAIN</div>
+ <div class="moon-scene"><div class="moon-ring r2"></div><div class="moon-ring"></div><div class="moon"></div></div>
+ <h1>달이 잠든 뒤, 성곽의 기록</h1>
+ <p class="subtitle">열한 장의 카드가 밤의 도시에 흩어져 있다.<br>카드를 가진 자들은 서로의 운명을 빼앗기 위해 움직인다.</p>
+</section>
+<section class="vault-wrap" id="vault">
+ <div class="vault-hint">THE SEALED DECK · TOUCH TO OPEN</div>
+ <button class="chest-button" id="openVault" aria-label="검은 카드 케이스 열기">
+  <span class="case-aura"></span>
+  <span class="deck-case">
+   <span class="case-bottom">
+    <span class="case-side-label">THE SEALED CARDS</span>
+    <span class="case-inner-glow"></span>
+   </span>
+   <span class="case-lid">
+    <svg viewBox="0 0 300 190" aria-hidden="true">
+     <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M150 18 C126 43 126 67 150 88 C174 67 174 43 150 18Z M150 172 C126 147 126 123 150 102 C174 123 174 147 150 172Z"/>
+      <path d="M18 95 C43 71 67 71 88 95 C67 119 43 119 18 95Z M282 95 C257 71 233 71 212 95 C233 119 257 119 282 95Z"/>
+      <path d="M150 18 C116 3 98 18 111 42 C123 61 139 66 150 88 C161 66 177 61 189 42 C202 18 184 3 150 18Z"/>
+      <path d="M150 172 C116 187 98 172 111 148 C123 129 139 124 150 102 C161 124 177 129 189 148 C202 172 184 187 150 172Z"/>
+      <circle cx="150" cy="95" r="31"/><circle cx="150" cy="95" r="20"/><path d="M150 65V125M120 95H180"/>
+      <circle cx="74" cy="95" r="9"/><circle cx="226" cy="95" r="9"/><circle cx="150" cy="43" r="8"/><circle cx="150" cy="147" r="8"/>
+      <path d="M44 48 Q74 12 103 42 M256 48 Q226 12 197 42 M44 142 Q74 178 103 148 M256 142 Q226 178 197 148"/>
+     </g>
+    </svg>
+    <span class="case-title">NOCTURNE</span>
+   </span>
+  </span>
+ </button>
+ <div class="vault-caption">봉인된 카드 케이스</div>
+ <div class="intro-actions"><button class="primary" id="openText">케이스 열기</button></div>
+</section>
+<section class="archive" id="archive">
+ <div class="archive-head"><div><div class="kicker">THE ELEVEN</div><h2>밤하늘에 새겨진 열한 장</h2></div><p>빛나는 별자리를 선택해 카드의 기록을 확인하세요.</p></div>
+ <div class="counts"><div class="count"><b>11</b> TOTAL CARDS</div><div class="count"><b>10</b> KNOWN RECORDS</div><div class="count"><b>01</b> JOKER</div></div>
+ <div class="fan-stage" id="fanStage" aria-hidden="true"><div class="fan-caption">THE DECK UNFURLS</div><div class="fan-cards" id="fanCards"></div></div>
+ <div class="constellation-wrap" id="constellationWrap">
+  <div class="constellation-heading">THE CONSTELLATION OF ELEVEN <span>✦</span></div>
+  <div class="constellation" id="constellation">
+   <svg class="star-lines" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true"><g id="starLines"></g></svg>
+   <div class="constellation-core">✧<small>THE WALL</small></div>
+   <div id="starNodes"></div>
+  </div>
+  <p class="star-hint">별 하나를 선택하면 그 카드의 기록이 펼쳐집니다.</p>
+ </div>
+ <div class="record-note">기록은 제공된 설정을 바탕으로 정리했습니다. 확인되지 않은 정보는 임의로 추가하지 않았습니다.</div>
+</section>
+<div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+ <article class="detail-card" id="detailCard">
+  <button class="detail-close" id="detailClose" aria-label="닫기">✕</button>
+  <div class="detail-kicker">CARD ARCHIVE · THE ELEVEN</div>
+  <div class="detail-suit" id="detailSuit">✦</div>
+  <div class="detail-name" id="detailName"></div>
+  <div class="detail-meta" id="detailMeta"></div>
+  <div class="detail-content" id="detailContent"></div>
+ </article>
+</div>
+</main>
+<footer class="shell"><span>NOCTURNE ARCHIVE</span><span>THE NIGHT KEEPS EVERY SECRET.</span></footer>
+<div class="modal-bg" id="modalBg"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="close">닫기 ✕</button><div class="modal-kicker" id="mKicker"></div><h2 id="modalTitle"></h2><div class="meta" id="mMeta"></div><div id="mBody"></div></article></div>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--t',(3+Math.random()*6)+'s');s.style.setProperty('--d',(-Math.random()*8)+'s');sky.appendChild(s)}
+const cards=[
+{id:'spade9',name:'스페이드 9',suit:'♠',rank:'9',type:'결계형',weapon:'푸른 은하를 담은 듯한 거대한 낫',basic:'진실된 악몽',desc:'반경 500m의 결계 안에 악몽을 재현한다. 악몽 자체는 상대를 죽이지 못하지만, 카드 소유자가 만든 분신 9개가 존재한다.',duration:'30분',awakening:'죽음의 위기에 처하면 각성한다.',awaken:'진리의 죽음',awdesc:'반경 5km의 결계를 펼친다. 결계 없이도 사용할 수 있지만 지속시간은 절반이 된다. 팔의 점 9개를 소모해 신체 능력을 강화하며, 마지막 점으로 강력한 일격을 가한다.',awduration:'결계 사용 시 30분 / 결계 없이 15분'},
+{id:'diamondK',name:'다이아몬드 K',suit:'♦',rank:'K',type:'전투형',weapon:'갑옷',basic:'빛의 반사와 실체화',desc:'빛을 반사해 공격한다. 빛으로 성곽의 카드를 제외한 다른 것을 실체화할 수 있다. 빛이 없으면 공격할 수 없다.',duration:'1시간',awakening:'자신의 이익을 포기하고 리더십을 깨달으면 각성한다.',awaken:'찬란한 빛의 광휘',awdesc:'스스로 빛을 내며 빛의 날개와 검을 만들어 낸다.',awduration:'30분'},
+{id:'heart2',name:'하트 2',suit:'♥',rank:'2',type:'버프형',weapon:'쌍권총',basic:'소울쉐어',desc:'두 사람을 연동한다. 한 사람에게 근력·민첩·내구성 등이 적용되며, 해제하면 원래 상태로 돌아간다.',duration:'15분',awakening:'영혼의 본질을 느끼면 각성한다.',awaken:'소울워커',awdesc:'영혼을 본 사람들의 위치를 서로 바꾼다. 다른 장소로 보내는 능력은 아니다.',awduration:'3시간'},
+{id:'heartK',name:'하트 K',suit:'♥',rank:'K',type:'관찰형',weapon:'지휘봉',basic:'하트비트 서라운드',desc:'타인과 심장박동을 연결한다. 연결된 상대와 고통을 나눠 받는다.',duration:'5시간',awakening:'심장이 한 번 멈춘 뒤 되살아나면 각성한다.',awaken:'진실과 거짓',awdesc:'진실과 거짓을 구별한다. 극한으로 집중하면 상대의 움직임 경로가 가끔 보인다.',awduration:'30분'},
+{id:'spade4',name:'스페이드 4',suit:'♠',rank:'4',type:'전투형',weapon:'카타나',basic:'사일런스',desc:'그림자에서 사슬이 나와 상대를 속박한다. 상대는 카드 사용자 반경 1km 밖으로 벗어날 수 없다.',duration:'20분',awakening:'아드레날린이 폭발해 세상이 느려 보이면 각성한다.',awaken:'일검',awdesc:'단 한 번, 약 5초 동안 시간이 정지한 듯한 상태에서 결정적인 일격을 가한다.',awduration:'5분'},
+{id:'spade7',name:'스페이드 7',suit:'♠',rank:'7',type:'교란형',weapon:'쌍단검',basic:'쉐도우 팬텀',desc:'상대의 실제 물건 하나를 최대 7분간 가져온다.',duration:'7분',awakening:'속도가 극한까지 빨라지면 각성한다.',awaken:'궁극의 거짓',awdesc:'자신이 한 거짓말을 현실화한다. 카드 파괴·세계 멸망·타인 조종은 불가능하며, 자기 자신에게만 사용할 수 있다.',awduration:'30분'},
+{id:'club10',name:'클로버 10',suit:'♣',rank:'10',type:'버프형',weapon:'씨앗',basic:'오버그로스',desc:'씨앗을 심으면 덩굴이 자라나며 조종할 수 있다. 10초 뒤 꽃봉오리가 생기고, 30초 뒤 꽃이 피어 아군을 치유한다.',duration:'1시간',awakening:'능력을 한계까지 끌어내 열매를 피울 수 있으면 각성한다.',awaken:'럭언럭',awdesc:'동전 앞면이면 강해지고, 뒷면이면 약해진다.',awduration:'30분'},
+{id:'diamond6',name:'다이아몬드 6',suit:'♦',rank:'6',type:'방어형',weapon:'대검',basic:'아이기스',desc:'방패를 소환한다. 이 방패는 어떤 것이든 막으며 최대 6개까지 소환할 수 있다. 피해가 일정 수준 이상 누적되면 점점 금이 가며 깨진다.',duration:'피해 누적에 따라 파손',awakening:'사용자가 죽으면 각성하고 부활한다.',awaken:'이퀄리브리어스',awdesc:'자신의 신체 능력을 포인트로 분배하고, 그 포인트를 각각의 신체 능력에 부여할 수 있다.',awduration:'1시간 뒤 몸에 기운이 빠지며 쓰러진다.'},
+{id:'heartQ',name:'하트 Q',suit:'♥',rank:'Q',type:'회복형',weapon:'주사기',basic:'세인트 펄스',desc:'즉시 모든 상처와 상태 이상을 치료한다. 한 번 치료하면 3분 뒤 다시 치료할 수 있다.',duration:'재사용 대기시간 3분',awakening:'가장 소중하다고 생각했던 것을 잊으면 각성한다.',awaken:'낙원의 숨결',awdesc:'죽은 자를 부활시킨다.',awduration:'한 번 사용하면 1년 뒤 다시 사용 가능'},
+{id:'clubJ',name:'클로버 J',suit:'♣',rank:'J',type:'전투형',weapon:'단검',basic:'럭키샷',desc:'돌로 때리는 정도의 타격에서 정신을 잃을 정도의 타격까지, 완전히 무작위의 타격이 나온다.',duration:'5분마다 사용 가능',awakening:'럭키샷을 사용해 가장 강한 공격을 성공시키면 각성한다.',awaken:'확률 왜곡',awdesc:'공격력과 명중률 등을 조작할 수 있다.',awduration:'10분'},
+{id:'joker',name:'조커',suit:'✦',rank:'JOKER',type:'미지형',weapon:'??? 모양',basic:'카피',desc:'상대방 능력의 일부를 카피한다.',duration:'30분',awakening:'더 이상 누군가를 흉내 내지 않고 싸우게 되는 날 각성한다.',awaken:'룰 브레이커',awdesc:'단 하나의 규칙을 적용시킬 수 있으며, 이 규칙은 모두에게 절대적으로 작용한다.',awduration:'1시간'}
+];
+
+let opened=false;
+const positions=[
+ [50,13],[75,22],[87,48],[76,77],[51,88],[25,77],[13,49],[25,24],[41,37],[61,37],[50,62]
+];
+
+const sigils=['♠','♔','∞','♡','⚔','◈','♣','⛨','✚','✧','☼'];
+const fanCards=document.getElementById('fanCards');
+fanCards.innerHTML=cards.map((c,i)=>`<span class="fan-card" data-index="${i}" style="--i:${i};--rot:${(i-5)*7}deg;--x:${(i-5)*8}px"></span>`).join('');
+const nodes=document.getElementById('starNodes');
+function drawConstellation(){
+ const wrap=document.getElementById('constellationWrap');
+ const rect=wrap.getBoundingClientRect();
+ const stageRect=document.getElementById('fanStage').getBoundingClientRect();
+ const fanEls=[...fanCards.querySelectorAll('.fan-card')];
+ const flights=[];
+ // Create a flying copy at the exact visible position of every spread card.
+ fanEls.forEach((el,i)=>{
+  const r=el.getBoundingClientRect();
+  const f=document.createElement('span');f.className='flight-card';
+  Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  document.body.appendChild(f);flights.push(f);
+ });
+ nodes.innerHTML=cards.map((c,i)=>`<button class="star-node ${c.id==='joker'?'joker-node':''}" style="--x:${positions[i][0]}%;--y:${positions[i][1]}%" data-id="${c.id}" aria-label="${c.name} 카드 상세 보기"><span class="star-sigil">${sigils[i]}</span><span class="star-label">${c.name}</span><span class="star-rank">${c.suit} ${c.rank}</span></button>`).join('');
+ const links=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[7,8],[8,9],[9,1],[8,10],[9,10],[10,4],[10,0],[6,10]];
+ const svg=document.getElementById('starLines');
+ svg.innerHTML=links.map(([a,b],i)=>`<line style="--line-delay:${i*85}ms" x1="${positions[a][0]*10}" y1="${positions[a][1]*6.5}" x2="${positions[b][0]*10}" y2="${positions[b][1]*6.5}"/>`).join('');
+ const nodeEls=[...nodes.querySelectorAll('.star-node')];
+ // Reveal the constellation stage behind the flying cards.
+ wrap.classList.add('show');
+ requestAnimationFrame(()=>{
+  nodeEls.forEach(el=>el.classList.add('arrived'));
+  flights.forEach((f,i)=>{
+   const target=nodeEls[i].querySelector('.star-sigil').getBoundingClientRect();
+   const from=f.getBoundingClientRect();
+   const dx=(target.left+target.width/2)-(from.left+from.width/2);
+   const dy=(target.top+target.height/2)-(from.top+from.height/2);
+   const anim=f.animate([
+    {transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
+    {transform:`translate(${dx*.48}px,${dy*.48}px) rotate(${(i%2?1:-1)*95}deg) scale(.72)`,opacity:1,offset:.55},
+    {transform:`translate(${dx}px,${dy}px) rotate(${(i%2?1:-1)*210}deg) scale(.12)`,opacity:0}
+   ],{duration:1900+i*55,delay:i*65,easing:'cubic-bezier(.18,.72,.16,1)',fill:'forwards'});
+   anim.onfinish=()=>{f.remove();nodeEls[i].classList.add('arrived')};
+  });
+ });
+ nodeEls.forEach(el=>el.addEventListener('click',()=>showDetail(el.dataset.id)));
+}
+function showDetail(id){
+ const c=cards.find(x=>x.id===id);
+ document.getElementById('detailSuit').textContent=`${c.suit}  ${c.rank}`;
+ document.getElementById('detailName').textContent=c.name;
+ document.getElementById('detailMeta').textContent=`${c.type} · 무기: ${c.weapon}`;
+ document.getElementById('detailContent').innerHTML=`
+ <div class="detail-block"><b>기본 능력 · ${c.basic}</b><p>${c.desc}</p><small>지속시간 / 사용 조건: ${c.duration}</small></div>
+ <div class="detail-block"><b>각성 조건</b><p>${c.awakening}</p></div>
+ <div class="detail-block"><b>각성 능력 · ${c.awaken}</b><p>${c.awdesc}</p><small>지속시간: ${c.awduration}</small></div>`;
+ document.getElementById('detailOverlay').classList.add('show');
+ document.getElementById('detailOverlay').setAttribute('aria-hidden','false');
+}
+function reveal(){
+ if(opened)return;opened=true;
+ const button=document.getElementById('openVault');
+ button.classList.add('opening');
+ document.querySelector('.vault-hint').textContent='THE SEAL IS OPENING';
+ document.querySelector('.vault-caption').textContent='열한 개의 별이 깨어난다…';
+ setTimeout(()=>{
+  document.getElementById('vault').classList.add('hide');
+  const archive=document.getElementById('archive');archive.classList.add('show');
+  const fan=document.getElementById('fanStage');fan.classList.add('show');
+  setTimeout(()=>{
+   drawConstellation();
+   fan.classList.add('done');
+  },2200);
+ },1250);
+}
+document.getElementById('openVault').addEventListener('click',reveal);
+document.getElementById('openText').addEventListener('click',reveal);
+document.getElementById('detailClose').addEventListener('click',()=>{
+ document.getElementById('detailOverlay').classList.remove('show');
+ document.getElementById('detailOverlay').setAttribute('aria-hidden','true');
+});
+document.getElementById('detailOverlay').addEventListener('click',e=>{
+ if(e.target.id==='detailOverlay')document.getElementById('detailClose').click();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('detailClose').click()});
+</script>
+</body></html>
